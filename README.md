@@ -22,10 +22,10 @@ Full design rationale: **[docs/architecture.md](docs/architecture.md)**
 |---|---|
 | Architecture diagram (AWS, 3 AZs) | [`docs/diagrams/architecture.png`](docs/diagrams/architecture.png) ([SVG](docs/diagrams/architecture.svg)) |
 | Checkout saga and delivery pipeline diagrams | [`docs/diagrams/checkout-sequence.png`](docs/diagrams/checkout-sequence.png), [`docs/diagrams/delivery-pipeline.png`](docs/diagrams/delivery-pipeline.png) |
-| Short PDF summary (5 pages) | [`docs/report/JasimCart-EKS-POC-Summary.pdf`](docs/report/JasimCart-EKS-POC-Summary.pdf) |
-| Full PDF report (28 pages): approach, architecture, implementation, decisions, screenshots | [`docs/report/JasimCart-EKS-POC-Report.pdf`](docs/report/JasimCart-EKS-POC-Report.pdf) |
+| PDF report: approach, architecture, decisions, POC evidence | [`docs/report/JasimCart-EKS-POC-Summary.pdf`](docs/report/JasimCart-EKS-POC-Summary.pdf) |
+| Customer flow diagram: the customer journey across the AWS resources | [`docs/diagrams/customer-flow.png`](docs/diagrams/customer-flow.png) (interactive version: [`docs/customer-flow.html`](docs/customer-flow.html)) |
 | POC screenshots: live storefront and infrastructure evidence | [`docs/screenshots/`](docs/screenshots/) |
-| Infrastructure provisioning | [`terraform/`](terraform/) (102 resources) |
+| Infrastructure provisioning | [`terraform/`](terraform/) |
 | Application deployment | [`k8s/`](k8s/), [`scripts/`](scripts/), [`Makefile`](Makefile) |
 
 ## Highlights
@@ -135,32 +135,14 @@ kubectl -n ecommerce delete pod -l app=product-service --wait=false
 > The load-generator pod is blocked by the default-deny NetworkPolicy. To run it, label it `app=order-service`
 > (`--labels=app=order-service`) or target the ALB URL from your laptop instead.
 
-### Tear down (do this when you're done: it stops the billing)
+### Tear down (when you're done)
 
 ```bash
 make destroy
 ```
-
-## Cost (us-west-2, approximate)
-
-| Resource | ~USD / month |
-|---|---|
-| EKS control plane | 73 |
-| 3 × t3.medium nodes | 90 |
-| NAT Gateway (single) | 33 + data |
-| ALB | 18 + LCU |
-| RDS db.t4g.micro Multi-AZ | 25 |
-| ElastiCache 2 × cache.t4g.micro | 23 |
-| **Total** | **≈ $260 / month (≈ $0.36 / hour)** |
-
-Cheaper settings for a demo: `node_capacity_type = "SPOT"`, `db_multi_az = false`, `redis_num_nodes = 1`.
 
 ## Security notes
 
 * No credentials are stored in this repo. `.gitignore` excludes state, `backend.hcl`, `.env` and key files.
 * Set `eks_public_access_cidrs` to your own IP before applying.
 * CI/CD uses GitHub OIDC to assume an IAM role. No static keys are kept in GitHub secrets.
-
-## License
-
-MIT

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JasimCart customer flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#4a5560,#a9b6bf);
+ --red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7cbcdb);--pale:light-dark(#e3ecf0,#17242c);
+ --card:light-dark(#ffffff,#10191e);--pub:light-dark(#e6f1f6,#132a35);--prv:light-dark(#f1f3f5,#161f25);--dat:light-dark(#f6eeea,#241a18);--datk:light-dark(#9a4a22,#e39a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,3.5vw,52px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;margin-bottom:14px}
+h1{font:600 clamp(32px,4.6vw,48px)/1.08 "Source Serif 4",Georgia,serif;margin:0;max-width:22ch}
+h2{font:600 24px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+p{max-width:70ch;margin:12px 0 0}
+.lede{font-size:18px;color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.pick button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,li:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+figure{margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--pale);border-radius:8px}
+svg.d{display:block;width:100%;min-width:900px;height:auto;color:var(--ink);background:var(--card)}
+.d text{font-family:Inter,system-ui,sans-serif}
+.d .cloud{fill:none;stroke:currentColor;stroke-width:1.6}
+.d .vpc{fill:none;stroke:var(--slate);stroke-width:1.8}
+.d .pub{fill:var(--pub);stroke:var(--slate);stroke-dasharray:6 4}
+.d .prv{fill:var(--prv);stroke:currentColor;stroke-opacity:.45;stroke-dasharray:6 4}
+.d .dat{fill:var(--dat);stroke:var(--datk);stroke-dasharray:6 4}
+.d .lbl{font-size:13px;font-weight:700;fill:currentColor}
+.d .lblp{font-size:13px;font-weight:700;fill:var(--slate)}
+.d .lbld{font-size:13px;font-weight:700;fill:var(--datk)}
+.d .sm{font-size:11.5px;fill:var(--mute)}
+.d .bx{fill:var(--card);stroke:currentColor;stroke-width:1.4}
+.d .sh{fill:var(--card);stroke:currentColor;stroke-opacity:.4}
+.d .sup{fill:var(--card);stroke:currentColor;stroke-opacity:.5;stroke-dasharray:4 3}
+.d .t{font-size:14px;font-weight:700;fill:currentColor}
+.d .s{font-size:11.5px;fill:var(--mute)}
+.d .fl{fill:none;stroke:var(--red);stroke-width:2.2;transition:opacity .2s}
+.d .rt{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 4}
+.d .aux{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.3;stroke-dasharray:4 3}
+.d .bd circle{fill:var(--red)}
+.d .bd text{font-size:12.5px;font-weight:700;fill:#fff;text-anchor:middle}
+.d .bd,.d .fl,.d .rt{transition:opacity .2s}
+.d.dim [data-s]{opacity:.12}
+.d.dim [data-s].on{opacity:1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:26px}
+.steps h2{font-size:21px}
+.steps ol{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 4px;border-top:1px solid var(--pale);cursor:pointer;border-radius:4px}
+.steps li.on{background:var(--pale)}
+.steps li>b{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;display:grid;place-items:center}
+.steps li span{font-size:15px}
+code{font:13.5px ui-monospace,"SF Mono",Menlo,monospace;background:var(--pale);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 28px;margin-top:14px}
+.res div{padding:10px 0;border-top:1px solid var(--pale);font-size:15px}
+.res b{display:block}
+.res span{color:var(--mute)}
+.pale{background:var(--pale)}
+.pale .res div{border-color:light-dark(#c9d6dd,#2a3a44)}
+footer{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <span class="tab">Customer flow</span>
+  <h1>How a customer's order travels through AWS</h1>
+  <p class="lede">The boxes are the AWS resources JasimCart runs on. The red numbered arrows are one customer visiting the shop, browsing, adding to the cart and checking out. Pick a journey to follow just that part.</p>
+
+  <div class="pick" id="pick" role="group" aria-label="Journeys">
+   <button type="button" id="j-all" data-j="all" aria-pressed="true">Whole journey</button>
+   <button type="button" id="j-browse" data-j="browse" aria-pressed="false">Open and browse</button>
+   <button type="button" id="j-cart" data-j="cart" aria-pressed="false">Add to cart</button>
+   <button type="button" id="j-checkout" data-j="checkout" aria-pressed="false">Checkout</button>
+  </div>
+
+  <figure class="scroll">
+  <svg class="d" id="d" viewBox="0 0 1200 700" role="img" aria-label="Customer request path: browser to internet gateway to Application Load Balancer in public subnets, then to frontend, product, order and cart services on EKS in private subnets, which read and write RDS PostgreSQL and ElastiCache Redis in isolated data subnets. ECR, Secrets Manager, IAM, CloudWatch and S3 support the platform.">
+   <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity=".5"/></marker>
+   </defs>
+
+   <!-- customer -->
+   <circle cx="64" cy="300" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+   <path d="M36 350c0-22 12-32 28-32s28 10 28 32" fill="none" stroke="currentColor" stroke-width="2"/>
+   <text class="t" x="64" y="376" text-anchor="middle">Customer</text>
+   <text class="s" x="64" y="392" text-anchor="middle">web or phone</text>
+
+   <!-- AWS cloud / region -->
+   <rect class="cloud" x="160" y="16" width="1024" height="672" rx="10"/>
+   <text class="lbl" x="176" y="38">AWS Cloud · Region us-west-2 (Oregon)</text>
+
+   <!-- VPC -->
+   <rect class="vpc" x="178" y="52" width="990" height="504" rx="8"/>
+   <text class="lblp" x="194" y="74">VPC 10.0.0.0/16 · spread over 3 Availability Zones (2a, 2b, 2c)</text>
+
+   <!-- internet gateway -->
+   <rect class="bx" x="196" y="300" width="84" height="62" rx="6"/>
+   <text class="t" x="238" y="325" text-anchor="middle">Internet</text>
+   <text class="t" x="238" y="342" text-anchor="middle">gateway</text>
+
+   <!-- public tier -->
+   <rect class="pub" x="300" y="92" width="168" height="448" rx="6"/>
+   <text class="lblp" x="312" y="114">Public subnets</text>
+   <text class="sm" x="312" y="130">3 × /24, one per zone</text>
+   <rect class="bx" x="314" y="270" width="140" height="122" rx="6"/>
+   <text class="t" x="384" y="300" text-anchor="middle">Application</text>
+   <text class="t" x="384" y="317" text-anchor="middle">Load Balancer</text>
+   <text class="s" x="384" y="340" text-anchor="middle">internet-facing</text>
+   <text class="s" x="384" y="356" text-anchor="middle">routes by URL path</text>
+   <text class="s" x="384" y="372" text-anchor="middle">to pod IPs</text>
+   <rect class="bx" x="314" y="458" width="140" height="58" rx="6"/>
+   <text class="t" x="384" y="482" text-anchor="middle">NAT gateway</text>
+   <text class="s" x="384" y="500" text-anchor="middle">outbound only</text>
+
+   <!-- private tier -->
+   <rect class="prv" x="490" y="92" width="360" height="448" rx="6"/>
+   <text class="lbl" x="502" y="114">Private subnets · Amazon EKS</text>
+   <text class="sm" x="502" y="130">3 × /19 · managed node group, t3.medium × 2–6</text>
+
+   <g id="svcs"></g>
+
+   <rect class="sup" x="506" y="470" width="328" height="56" rx="6"/>
+   <text class="s" x="518" y="492">Add-ons: AWS Load Balancer Controller ·</text>
+   <text class="s" x="518" y="510">metrics-server + HPA · Cluster Autoscaler</text>
+
+   <!-- data tier -->
+   <rect class="dat" x="872" y="92" width="280" height="448" rx="6"/>
+   <text class="lbld" x="884" y="114">Isolated data subnets</text>
+   <text class="sm" x="884" y="130">3 × /24 · no internet route</text>
+
+   <rect class="sh" x="896" y="196" width="232" height="168" rx="6"/>
+   <rect class="bx" x="890" y="190" width="232" height="168" rx="6"/>
+   <text class="t" x="906" y="214">Amazon RDS PostgreSQL 16</text>
+   <text class="s" x="906" y="234">Multi-AZ · db.t4g.micro</text>
+   <text class="s" x="906" y="256">schema catalog: products</text>
+   <text class="s" x="906" y="274">schema orders: orders, lines</text>
+   <rect class="sup" x="906" y="290" width="200" height="54" rx="5"/>
+   <text class="s" x="918" y="312">primary in zone 2a</text>
+   <text class="s" x="918" y="330">standby in 2b (synchronous)</text>
+
+   <rect class="sh" x="896" y="386" width="232" height="96" rx="6"/>
+   <rect class="bx" x="890" y="380" width="232" height="96" rx="6"/>
+   <text class="t" x="906" y="404">Amazon ElastiCache Redis 7.1</text>
+   <text class="s" x="906" y="424">carts: cart:&lt;id&gt;, 7-day expiry</text>
+   <text class="s" x="906" y="442">primary 2a, replica 2b, TLS</text>
+   <text class="s" x="906" y="460">automatic failover</text>
+
+   <!-- supporting services -->
+   <text class="lbl" x="178" y="586">Supporting AWS services · run and manage the shop, outside the request path</text>
+   <g id="sup"></g>
+   <path class="aux" d="M384 516V570H168V634H176" marker-end="url(#mg)"/>
+   <text class="sm" x="392" y="534">image pulls</text>
+
+   <!-- ===== customer flow ===== -->
+   <path class="fl" data-s="1" d="M96 318H194" marker-end="url(#m)"/>
+   <path class="fl" data-s="1" d="M280 318H312" marker-end="url(#m)"/>
+   <path class="rt" data-s="11" d="M312 346H96" marker-end="url(#m)"/>
+
+   <path class="fl" data-s="2" d="M454 286L518 176" marker-end="url(#m)"/>
+   <path class="fl" data-s="3" d="M454 310L518 260" marker-end="url(#m)"/>
+   <path class="fl" data-s="7" d="M454 350L518 344" marker-end="url(#m)"/>
+   <path class="fl" data-s="5" d="M454 376L518 428" marker-end="url(#m)"/>
+
+   <path class="fl" data-s="4" d="M720 260H888" marker-end="url(#m)"/>
+   <path class="fl" data-s="10" d="M720 344H888" marker-end="url(#m)"/>
+   <path class="fl" data-s="6" d="M720 428H888" marker-end="url(#m)"/>
+
+   <path class="fl" data-s="9" d="M590 314V292" marker-end="url(#m)"/>
+   <path class="fl" data-s="8" d="M650 374V396" marker-end="url(#m)"/>
+
+   <g id="bds"></g>
+  </svg>
+  </figure>
+
+  <div class="steps" id="steps"></div>
+ </div>
+</header>
+
+<section class="band pale">
+ <div class="wrap">
+  <h2>Every AWS resource on the diagram</h2>
+  <div class="res" id="res"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">JasimCart · Microservices e-commerce on Amazon EKS · us-west-2</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const svcs = [
+ ['frontend','nginx · web pages',146],
+ ['product-service','Python · catalog and stock',230],
+ ['order-service','Python · checkout',314],
+ ['cart-service','Node.js · carts',398]
+];
+document.getElementById('svcs').innerHTML = svcs.map(([t, s, y]) =>
+ `<rect class="sh" x="526" y="${y + 6}" width="194" height="60" rx="6"/><rect class="bx" x="520" y="${y}" width="200" height="60" rx="6"/>` +
+ `<text class="t" x="534" y="${y + 24}">${t}</text><text class="s" x="534" y="${y + 42}">${s}</text>` +
+ `<text class="s" x="534" y="${y + 56}" style="font-size:10.5px">2 pods, one per zone</text>`).join('');
+
+const sup = [
+ ['Amazon ECR','4 private image repos'],
+ ['EKS control plane','managed by AWS'],
+ ['Secrets Manager','database password'],
+ ['IAM · IRSA','roles for add-ons'],
+ ['CloudWatch Logs','EKS audit and API logs'],
+ ['Amazon S3','Terraform state']
+];
+document.getElementById('sup').innerHTML = sup.map(([t, s], i) => {
+ const x = 178 + i * 166;
+ return `<rect class="sup" x="${x}" y="602" width="152" height="64" rx="6"/><text class="t" x="${x + 76}" y="628" text-anchor="middle" style="font-size:13px">${t}</text><text class="s" x="${x + 76}" y="648" text-anchor="middle">${s}</text>`;
+}).join('');
+
+const B = [[1,145,318],[2,486,231],[3,486,285],[4,804,260],[5,486,402],[6,804,428],[7,486,347],[8,668,386],[9,572,303],[10,804,344],[11,145,346]];
+document.getElementById('bds').innerHTML = B.map(([n, x, y]) =>
+ `<g class="bd" data-s="${n}"><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y + 4.5}">${n}</text></g>`).join('');
+
+const J = {
+ browse:{name:'Open and browse',steps:[
+  [1,'The customer opens the shop address. DNS points to the <b>Application Load Balancer</b>; traffic enters through the <b>internet gateway</b>.'],
+  [2,'The load balancer sends <code>/</code> to a <b>frontend</b> pod, which returns the page and its JavaScript.'],
+  [3,'The page asks for <code>/api/products</code>; the load balancer sends it to <b>product-service</b>.'],
+  [4,'product-service reads the catalog from <b>RDS PostgreSQL</b> and returns the product list.']]},
+ cart:{name:'Add to cart',steps:[
+  [5,'Clicking “Add to cart” calls <code>/api/cart</code>; the load balancer sends it to <b>cart-service</b>.'],
+  [6,'cart-service saves the item in <b>ElastiCache Redis</b> under the shopper\'s ID, kept for 7 days.']]},
+ checkout:{name:'Checkout',steps:[
+  [7,'“Checkout” calls <code>/api/orders</code>; the load balancer sends it to <b>order-service</b>.'],
+  [8,'order-service asks <b>cart-service</b> what is in the cart.'],
+  [9,'For each item it asks <b>product-service</b> to reserve stock. If any item is short, it puts back what it reserved and stops with “insufficient stock”.'],
+  [10,'With everything reserved, it saves the order in <b>RDS PostgreSQL</b> in one transaction, then clears the cart.'],
+  [11,'The confirmation travels back through the load balancer to the customer.']]}
+};
+document.getElementById('steps').innerHTML = Object.entries(J).map(([k, j]) =>
+ `<div><h2>${j.name}</h2><ol>${j.steps.map(([n, t]) => `<li tabindex="0" data-n="${n}" data-j="${k}"><b>${n}</b><span>${t}</span></li>`).join('')}</ol></div>`).join('');
+
+const d = document.getElementById('d');
+function light(nums){
+ d.classList.toggle('dim', !!nums);
+ d.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('on', !!nums && nums.includes(+e.dataset.s)));
+ document.querySelectorAll('#steps li').forEach(li => li.classList.toggle('on', !!nums && nums.includes(+li.dataset.n)));
+}
+function journey(k){
+ document.querySelectorAll('#pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.j === k));
+ light(k === 'all' ? null : J[k].steps.map(s => s[0]));
+}
+document.getElementById('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) journey(b.dataset.j); });
+const pickStep = li => { document.querySelectorAll('#pick button').forEach(b => b.setAttribute('aria-pressed', 'false')); light([+li.dataset.n]); };
+document.getElementById('steps').addEventListener('click', e => { const li = e.target.closest('li'); if (li) pickStep(li); });
+document.getElementById('steps').addEventListener('keydown', e => { const li = e.target.closest('li'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickStep(li); } });
+
+const R = [
+ ['Internet gateway','Lets traffic from the internet into the VPC.'],
+ ['Application Load Balancer','The shop\'s single public address; sends each URL path to the right service.'],
+ ['NAT gateway','Lets the private servers download images and updates without being reachable.'],
+ ['VPC and subnets','Private network split into public, private and isolated data subnets in 3 zones.'],
+ ['Amazon EKS','Runs and heals the four services as containers; the control plane is managed by AWS.'],
+ ['EC2 managed node group','The t3.medium servers the containers run on, 2 to 6 of them.'],
+ ['Amazon RDS for PostgreSQL','Products and orders, with a synchronous standby in a second zone.'],
+ ['Amazon ElastiCache for Redis','Shopping carts in memory, with a replica that takes over automatically.'],
+ ['Amazon ECR','Private registry holding the four service images, scanned on push.'],
+ ['AWS Secrets Manager','Keeps the generated database password out of code.'],
+ ['AWS IAM (IRSA)','Gives only the add-ons that call AWS the exact permissions they need.'],
+ ['Amazon CloudWatch Logs','Stores the EKS control plane\'s audit and API logs.'],
+ ['Amazon S3','Holds Terraform\'s record of everything it created, versioned and encrypted.']
+];
+document.getElementById('res').innerHTML = R.map(([t, s]) => `<div><b>${esc(t)}</b><span>${esc(s)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

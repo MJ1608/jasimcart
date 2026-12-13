@@ -4,7 +4,7 @@
 
 ![JasimCart architecture on AWS](diagrams/architecture.png)
 
-See also the [checkout saga sequence](diagrams/checkout-sequence.png) and the [delivery pipeline](diagrams/delivery-pipeline.png). A simplified Mermaid version of the main diagram follows.
+See also the [customer flow](diagrams/customer-flow.png) ([interactive version](customer-flow.html)), the [checkout saga sequence](diagrams/checkout-sequence.png) and the [delivery pipeline](diagrams/delivery-pipeline.png). A simplified Mermaid version of the main diagram follows.
 
 ```mermaid
 flowchart TB
