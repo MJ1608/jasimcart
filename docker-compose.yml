@@ -1,0 +1,57 @@
+# Local development: same images, Postgres + Redis stand in for RDS + ElastiCache.
+#   docker compose up --build   ->  http://localhost:8080
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ecommerce
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  product-service:
+    build: ./services/product-service
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/ecommerce
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  order-service:
+    build: ./services/order-service
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/ecommerce
+      PRODUCT_SERVICE_URL: http://product-service:8080
+      CART_SERVICE_URL: http://cart-service:8080
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  cart-service:
+    build: ./services/cart-service
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis: { condition: service_healthy }
+
+  frontend:
+    build: ./services/frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - product-service
+      - cart-service
+      - order-service
+
+volumes:
+  pgdata:

@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Namespace, db-credentials Secret and app-config ConfigMap are created by
+# Terraform (terraform/environments/<env>/main.tf) because only Terraform
+# knows the RDS/ElastiCache endpoints and the generated DB password.
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: ecommerce
+    includeSelectors: false
+
+resources:
+  - frontend.yaml
+  - product-service.yaml
+  - cart-service.yaml
+  - order-service.yaml
+  - ingress.yaml
+  - network-policies.yaml

@@ -1,0 +1,6 @@
+# Copy to backend.hcl (git-ignored) or let scripts/bootstrap-state.sh generate it.
+bucket       = "ecommerce-tfstate-<ACCOUNT_ID>-us-west-2"
+key          = "ecommerce/dev/terraform.tfstate"
+region       = "us-west-2"
+encrypt      = true
+use_lockfile = true

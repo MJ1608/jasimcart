@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JasimCart: Tech essentials, delivered</title>
+  <meta name="description" content="JasimCart: premium tech accessories with free shipping and 30-day returns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M9 21h14a4 4 0 0 0 0-8 6 6 0 0 0-11.3-1.7A4.5 4.5 0 0 0 9 21z' fill='white'/></svg>">
+</head>
+<body>
+  <div class="announce">
+    <span>🚚 Free shipping on every order</span>
+    <span class="hide-sm">↩ 30-day free returns</span>
+    <span class="hide-sm">🔒 Secure checkout</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="JasimCart home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 21h14a4 4 0 0 0 0-8 6 6 0 0 0-11.3-1.7A4.5 4.5 0 0 0 9 21z" fill="#fff"/></svg>
+        <span>Jasim<b>Cart</b></span>
+      </a>
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search headphones, monitors, SSDs…" aria-label="Search products" autocomplete="off">
+      </label>
+
+      <nav class="header-actions">
+        <button id="orders-btn" class="icon-btn" title="My orders">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12l2 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/><path d="M4 6h16M9 10a3 3 0 0 0 6 0"/></svg>
+          <span class="hide-sm">Orders</span>
+        </button>
+        <button id="cart-btn" class="icon-btn" title="Cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 8H6"/></svg>
+          <span class="hide-sm">Cart</span>
+          <span id="cart-count" class="badge" hidden>0</span>
+        </button>
+      </nav>
+    </div>
+    <div class="container">
+      <nav id="cat-nav" class="cat-nav" aria-label="Categories"></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">New season · Desk &amp; audio essentials</span>
+          <h1>Gear that keeps up <br>with <span class="grad">the way you work.</span></h1>
+          <p>Hand-picked headphones, displays and accessories from brands creators love. Up to <strong>25% off</strong> this week only.</p>
+          <div class="hero-ctas">
+            <a href="#shop" class="btn btn-primary btn-lg">Shop the collection</a>
+            <a href="#categories" class="btn btn-ghost btn-lg">Browse categories</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>4.7★</strong><span>Average rating</span></li>
+            <li><strong>24h</strong><span>Dispatch</span></li>
+            <li><strong>30 days</strong><span>Free returns</span></li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob"></div>
+          <div class="float-card fc-1" data-icon="headphones"><span>Wireless Headphones</span><b>$129.99</b></div>
+          <div class="float-card fc-2" data-icon="monitor"><span>27" 4K Monitor</span><b>$329.99</b></div>
+          <div class="float-card fc-3" data-icon="keyboard"><span>Mechanical Keyboard</span><b>$89.99</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perks -->
+    <section class="container perks">
+      <div class="perk"><div class="perk-ico">🚚</div><div><b>Free shipping</b><span>On every order, no minimum</span></div></div>
+      <div class="perk"><div class="perk-ico">↩️</div><div><b>30-day returns</b><span>No questions asked</span></div></div>
+      <div class="perk"><div class="perk-ico">🛡️</div><div><b>2-year warranty</b><span>On all electronics</span></div></div>
+      <div class="perk"><div class="perk-ico">💬</div><div><b>24/7 support</b><span>Real humans, fast answers</span></div></div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="container section">
+      <div class="section-head">
+        <h2>Shop by category</h2>
+      </div>
+      <div id="cat-tiles" class="cat-tiles"></div>
+    </section>
+
+    <!-- Products -->
+    <section id="shop" class="container section">
+      <div class="section-head">
+        <div>
+          <h2 id="shop-title">All products</h2>
+          <p id="result-count" class="muted"></p>
+        </div>
+        <label class="sort">
+          <span>Sort by</span>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </label>
+      </div>
+      <div id="products" class="product-grid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+
+    <!-- Promo -->
+    <section class="container section">
+      <div class="promo">
+        <div>
+          <span class="eyebrow light">Limited time</span>
+          <h2>Build your dream desk setup</h2>
+          <p>Save up to 25% on displays, docks and audio. Ends Sunday.</p>
+          <button class="btn btn-white" data-filter="Displays">Shop displays</button>
+        </div>
+        <div class="promo-icons" aria-hidden="true">
+          <span data-icon="monitor"></span><span data-icon="dock"></span><span data-icon="speaker"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="container section">
+      <div class="section-head"><h2>Loved by 10,000+ customers</h2></div>
+      <div class="reviews">
+        <figure><div class="stars">★★★★★</div><blockquote>“Delivered next day and the headphones are incredible. Checkout took 10 seconds.”</blockquote><figcaption>Priya S. · Verified buyer</figcaption></figure>
+        <figure><div class="stars">★★★★★</div><blockquote>“The 4K monitor + dock combo transformed my home office. Great prices too.”</blockquote><figcaption>Daniel K. · Verified buyer</figcaption></figure>
+        <figure><div class="stars">★★★★☆</div><blockquote>“Returned a mouse that didn't suit me. Refund was quick and painless.”</blockquote><figcaption>Aisha M. · Verified buyer</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>Get 10% off your first order</h2>
+          <p>Join our newsletter for new drops and members-only deals.</p>
+        </div>
+        <form id="newsletter" class="newsletter-form">
+          <input type="email" required placeholder="you@example.com" aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo light" href="#top">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 21h14a4 4 0 0 0 0-8 6 6 0 0 0-11.3-1.7A4.5 4.5 0 0 0 9 21z" fill="#0b1020"/></svg>
+          <span>Jasim<b>Cart</b></span>
+        </a>
+        <p class="muted">Tech essentials, delivered. A cloud-native demo store built with microservices on Amazon EKS.</p>
+      </div>
+      <div><h4>Shop</h4><ul id="footer-cats"></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> JasimCart. All rights reserved.</span>
+      <span class="tech">Running on Amazon EKS · RDS PostgreSQL · ElastiCache Redis</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-overlay" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-label="Shopping cart">
+      <div class="drawer-head">
+        <h3>Your cart</h3>
+        <button class="close" data-close aria-label="Close">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="drawer-foot">
+        <div class="row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+        <div class="row"><span>Shipping</span><span class="free">Free</span></div>
+        <div class="row total"><span>Total</span><span id="cart-total">$0.00</span></div>
+        <button id="checkout" class="btn btn-primary btn-block btn-lg" disabled>Checkout securely</button>
+        <p class="fine">🔒 Encrypted checkout · 30-day free returns</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

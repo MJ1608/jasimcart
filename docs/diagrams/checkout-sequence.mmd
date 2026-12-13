@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor C as Customer (browser)
+    participant ALB as ALB
+    participant O as order-service
+    participant CS as cart-service
+    participant R as Redis
+    participant P as product-service
+    participant PG as PostgreSQL
+    C->>ALB: POST /api/orders {user_id}
+    ALB->>O: route /api/orders (pod IP)
+    O->>CS: GET /api/cart/{user}
+    CS->>R: HGETALL cart:{user}
+    R-->>CS: items
+    CS-->>O: [{productId, quantity}]
+    loop for each cart line
+        O->>P: GET /api/products/{id} (price snapshot)
+        O->>P: POST /api/products/{id}/reserve {qty}
+        P->>PG: UPDATE stock = stock - qty WHERE stock >= qty
+        alt enough stock
+            PG-->>P: row updated
+            P-->>O: 200 reserved
+        else insufficient stock
+            P-->>O: 409 Conflict
+            Note over O,P: Compensation: POST /release for every line already reserved, return 409 to customer, keep cart
+        end
+    end
+    O->>PG: INSERT orders + order_items (one transaction)
+    O->>CS: DELETE /api/cart/{user}
+    O-->>C: 201 Created {order id, items, total}

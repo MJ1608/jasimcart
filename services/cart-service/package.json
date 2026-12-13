@@ -1,0 +1,19 @@
+{
+  "name": "cart-service",
+  "version": "1.0.0",
+  "description": "Shopping cart microservice backed by Redis",
+  "main": "src/index.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "lint": "node --check src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "redis": "^4.7.0"
+  }
+}

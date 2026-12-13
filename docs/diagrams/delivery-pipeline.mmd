@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph DEV["Developer / GitHub"]
+      code["Git repo<br/>services/ · terraform/ · k8s/"]
+      ci["GitHub Actions CI<br/>terraform fmt + validate<br/>ruff · node --check<br/>kubeconform · docker build"]
+      cd["GitHub Actions Deploy<br/>(workflow_dispatch)<br/>OIDC → IAM role"]
+    end
+    subgraph IAC["Infrastructure (Terraform)"]
+      boot["bootstrap/<br/>S3 state bucket"]
+      env["environments/dev<br/>composes modules"]
+      mods["modules/<br/>network · eks · k8s-addons<br/>ecr · rds · elasticache"]
+    end
+    subgraph AWS["AWS us-west-2"]
+      ecr[("Amazon ECR<br/>immutable SHA tags")]
+      eks["Amazon EKS<br/>kustomize overlay dev"]
+      data[("RDS · ElastiCache")]
+    end
+    code --> ci
+    code --> cd
+    boot --> env --> mods
+    mods -- "terraform apply<br/>(VPC, EKS, RDS, Redis,<br/>ECR, IRSA, Helm add-ons,<br/>namespace + secrets)" --> AWS
+    cd -- "build-push.sh<br/>linux/amd64" --> ecr
+    cd -- "deploy-k8s.sh<br/>kubectl apply -k" --> eks
+    ecr -- "image pull" --> eks
+    eks --> data
+    eks -- "smoke-test.sh<br/>27 E2E checks" --> code

@@ -1,0 +1,41 @@
+name: Deploy
+
+# Manual deploy to EKS. Authenticates with GitHub OIDC -> IAM role (no stored keys).
+# Setup: create an IAM role trusting token.actions.githubusercontent.com for this
+# repo, grant it ECR push + eks:DescribeCluster, add an EKS access entry for it,
+# then save its ARN as the repo secret AWS_DEPLOY_ROLE_ARN.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        default: dev
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      AWS_REGION: us-west-2
+      ENVIRONMENT: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: docker/setup-buildx-action@v3
+      - name: Build & push images
+        run: IMAGE_TAG=${GITHUB_SHA::7} ./scripts/build-push.sh
+      - name: Deploy to EKS
+        run: IMAGE_TAG=${GITHUB_SHA::7} ./scripts/deploy-k8s.sh
